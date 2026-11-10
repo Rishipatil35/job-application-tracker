@@ -136,19 +136,15 @@ The test suite covers authentication, CRUD operations, API access permissions, d
 
 ## Application Screenshots
 
-Add screenshots of the running application here.
 
 ### Dashboard
-
-*Dashboard screenshot*
+![JobTrack Dashboard](screenshots/dashboard.png)
 
 ### Job Application Management
-
-*Application list screenshot*
+![Job Application Management](screenshots/applications.png)
 
 ### REST API
-
-*Django REST Framework API screenshot*
+![Django REST Framework API](screenshots/api.png)
 
 ## Key Technical Concepts
 
