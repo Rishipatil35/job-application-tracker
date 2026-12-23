@@ -1,9 +1,10 @@
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from django.db.models import Q, Count
+from django.db.models import Count
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 from .forms import RegisterForm, ApplicationForm
+from .filters import filter_applications
 from .models import JobApplication
 
 
@@ -20,13 +21,9 @@ def register(request):
 @login_required
 def dashboard(request):
     base = JobApplication.objects.filter(user=request.user)
-    applications = base
     query = request.GET.get('q', '').strip()
     status = request.GET.get('status', '')
-    if query:
-        applications = applications.filter(Q(company__icontains=query) | Q(role__icontains=query))
-    if status in JobApplication.Status.values:
-        applications = applications.filter(status=status)
+    applications = filter_applications(base, query=query, status=status)
     counts = {row['status']: row['total'] for row in base.values('status').annotate(total=Count('id'))}
     return render(request, 'tracker/dashboard.html', {
         'applications': applications, 'query': query, 'selected_status': status,
