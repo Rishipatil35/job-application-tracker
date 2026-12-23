@@ -1,4 +1,4 @@
-﻿# JobTrack ΓÇö Job Application Tracking System
+﻿# JobTrack — Job Application Tracking System
 
 ## Overview
 
@@ -33,14 +33,14 @@ The application also provides REST APIs for managing job applications and uses D
 
 ```text
 job_application_tracker/
-Γöé
-Γö£ΓöÇΓöÇ config/                 # Django project configuration
-Γö£ΓöÇΓöÇ tracker/                # Application models, views and APIs
-Γö£ΓöÇΓöÇ templates/              # HTML templates
-Γö£ΓöÇΓöÇ manage.py               # Django management script
-Γö£ΓöÇΓöÇ requirements.txt        # Python dependencies
-Γö£ΓöÇΓöÇ .env.example            # Environment variable template
-ΓööΓöÇΓöÇ README.md               # Project documentation
+│
+├── config/                 # Django project configuration
+├── tracker/                # Application models, views and APIs
+├── templates/              # HTML templates
+├── manage.py               # Django management script
+├── requirements.txt        # Python dependencies
+├── .env.example            # Environment variable template
+└── README.md               # Project documentation
 ```
 
 ## Installation and Setup
