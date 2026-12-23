@@ -2,11 +2,13 @@
 
 ## Overview
 
-JobTrack is a web-based application developed using Python, Django, and PostgreSQL to help students and job seekers organize and manage their job applications.
+JobTrack helps students and job seekers keep track of their applications in one place. Add a company and role, update the application status, and see your progress on the dashboard.
 
-The system allows users to track applications submitted to different companies, update their application status, and monitor their job search progress through an interactive dashboard.
+It uses Django, Django REST Framework, and PostgreSQL.
 
-The application also provides REST APIs for managing job applications and uses Django's authentication system to secure user data.
+## Dashboard
+
+![JobTrack Dashboard](screenshots/dashboard.png)
 
 ## Technologies Used
 
@@ -137,26 +139,11 @@ The test suite covers authentication, CRUD operations, API access permissions, d
 ## Application Screenshots
 
 
-### Dashboard
-![JobTrack Dashboard](screenshots/dashboard.png)
-
 ### Job Application Management
 ![Job Application Management](screenshots/applications.png)
 
 ### REST API
 ![Django REST Framework API](screenshots/api.png)
-
-## Key Technical Concepts
-
-This project demonstrates:
-
-- Django's Model-View-Template (MVT) architecture
-- Relational database integration using PostgreSQL
-- REST API development with Django REST Framework
-- CRUD operations and data validation
-- User authentication and authorization
-- Database querying, searching, and filtering
-- Backend testing and API security
 
 ## Future Improvements
 
