@@ -1,7 +1,7 @@
-from django.db.models import Q
 from rest_framework import viewsets, permissions
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from .filters import filter_applications
 from .models import JobApplication
 from .serializers import JobApplicationSerializer
 
@@ -15,11 +15,7 @@ class ApplicationViewSet(viewsets.ModelViewSet):
         queryset = JobApplication.objects.filter(user=self.request.user)
         q = self.request.query_params.get('q', '').strip()
         status = self.request.query_params.get('status', '').strip()
-        if q:
-            queryset = queryset.filter(Q(company__icontains=q) | Q(role__icontains=q))
-        if status in JobApplication.Status.values:
-            queryset = queryset.filter(status=status)
-        return queryset
+        return filter_applications(queryset, query=q, status=status)
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
